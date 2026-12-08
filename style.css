@@ -1306,11 +1306,11 @@ h1 span {
 }
 
 /* ── What it does differently ───────────────────────────────────────────── */
-/* Three cards, each opened by a small scene of what it describes, with its
-   values set as a ledger in mono under the text. */
+/* Four cards, two by two, each opened by a small scene of what it describes,
+   with its values set as a ledger in mono under the text. */
 .pillars {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--space-5);
 }
 
@@ -1547,6 +1547,115 @@ h1 span {
 	background: var(--accent);
 	translate: calc(var(--n, 1) * 100%) 0;
 	transition: translate var(--dur-travel) var(--ease-spring);
+}
+
+/* Karaoke: the song as two parts. The voice is turned down to a tenth and
+   back, holding each for a while, its level reading 100% or 10% as it goes;
+   the band stays as it is. */
+.vig-karaoke {
+	padding: var(--space-4);
+}
+
+.stems {
+	display: grid;
+	gap: var(--space-3);
+	width: 100%;
+}
+
+.stem {
+	display: grid;
+	grid-template-columns: 3.5rem minmax(0, 1fr) 2.5rem;
+	align-items: center;
+	gap: var(--space-3);
+	padding: 0.5rem var(--space-3);
+	border-radius: var(--r-sm);
+	border: 1px solid var(--border-strong);
+	background: var(--control-face);
+	font: 500 0.6875rem/1 var(--font-mono);
+}
+
+.stem-name {
+	color: var(--text-faint);
+}
+
+.wave {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 1.6rem;
+}
+
+.wave i {
+	width: 3px;
+	height: calc(var(--h) * 100%);
+	border-radius: 1.5px;
+	background: var(--text-faint);
+}
+
+.stem-voice .wave i {
+	background: var(--accent);
+	animation: turn-down 6s var(--ease-out) infinite;
+}
+
+.stem-level {
+	display: grid;
+	text-align: right;
+	color: var(--text-default);
+}
+
+.stem-level b {
+	grid-area: 1 / 1;
+	font-weight: 500;
+}
+
+.stem-voice .stem-level b:first-child {
+	animation: level-full 6s var(--ease-out) infinite;
+}
+
+.stem-voice .stem-level b:last-child {
+	color: var(--accent);
+	animation: level-tenth 6s var(--ease-out) infinite;
+}
+
+@keyframes turn-down {
+	0%,
+	20% {
+		scale: 1 1;
+	}
+	35%,
+	80% {
+		scale: 1 0.1;
+	}
+	95%,
+	100% {
+		scale: 1 1;
+	}
+}
+
+@keyframes level-full {
+	0%,
+	20%,
+	95%,
+	100% {
+		opacity: 1;
+	}
+	35%,
+	80% {
+		opacity: 0;
+	}
+}
+
+@keyframes level-tenth {
+	0%,
+	20%,
+	95%,
+	100% {
+		opacity: 0;
+	}
+	35%,
+	80% {
+		opacity: 1;
+	}
 }
 
 /* Security: what talks to what. A line in the accent crosses each wire at the
