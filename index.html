@@ -67,7 +67,7 @@
 			</a>
 			<nav aria-label="Sections">
 				<span class="marker" aria-hidden="true"></span>
-				<a href="#features">Why</a>
+				<a href="#features">Features</a>
 				<a href="#player">Player</a>
 				<a href="#screens">Screens</a>
 				<a href="#install">Install</a>
@@ -89,13 +89,13 @@
 				<div class="hero-text">
 					<p class="eyebrow">
 						<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-						ヘッドホン · headphones
+						Self-hosted music player
 					</p>
 					<h1 aria-label="Heddohon">
 						<span aria-hidden="true" style="--i: 0">H</span><span aria-hidden="true" style="--i: 1">e</span><span aria-hidden="true" style="--i: 2">d</span><span aria-hidden="true" style="--i: 3">d</span><span aria-hidden="true" style="--i: 4">o</span><span aria-hidden="true" style="--i: 5">h</span><span aria-hidden="true" style="--i: 6">o</span><span aria-hidden="true" style="--i: 7">n</span>
 					</h1>
-					<p class="lede">A web music player you host yourself, <span>for Navidrome, Subsonic and Jellyfin</span></p>
-					<p class="pitch">Listen together over a live link, share a song with anyone, and keep your music server off the internet.</p>
+					<p class="lede">A self-hosted music player <span>for Navidrome, Subsonic and Jellyfin</span></p>
+					<p class="pitch">The browser talks to Heddohon, and Heddohon talks to your music server. The music server can stay on a private network, and its address and credentials never reach the browser.</p>
 					<p class="chips">
 						<span class="chip chip--hires">FLAC 24/192</span>
 						<span class="chip">amd64 · arm64</span>
@@ -134,7 +134,7 @@
 			</div>
 
 			<section id="features" class="section">
-				<h2 class="section-head" data-reveal="sweep"><span class="index">01</span>What it does differently<span class="rule"></span></h2>
+				<h2 class="section-head" data-reveal="sweep">Features<span class="rule"></span></h2>
 				<div class="pillars">
 					<article class="pillar pane" data-reveal="rise" data-live>
 						<div class="vig vig-together" aria-hidden="true">
@@ -146,15 +146,16 @@
 							<div class="reactions"><span>🔥</span><span>❤️</span><span>👏</span><span>😂</span><span>🎉</span></div>
 						</div>
 						<p class="pillar-label">Listen together</p>
-						<h3>Listen together, like a Spotify Jam</h3>
+						<h3>Listen together with a link</h3>
 						<p>
-							Send a link, and everyone who opens it hears what you play, as you play it, without an account.
-							Friends with an account on your music server can add tracks to the queue.
+							Send a link and everyone who opens it hears what you play, in their own browser. Listeners can join
+							without an account. The host chooses listen-only or adding tracks, and can remove people.
 						</p>
 						<dl class="pillar-facts">
 							<div><dt>Listeners</dt><dd>up to 50</dd></div>
 							<div><dt>Reactions</dt><dd>5 emoji, 1 a second</dd></div>
-							<div><dt>Ends</dt><dd>when you end it, or after 12 h</dd></div>
+							<div><dt>Ends</dt><dd>when the host ends it, or after 12 h</dd></div>
+							<div><dt>Queue</dt><dd>listen only, or add tracks</dd></div>
 						</dl>
 					</article>
 					<article class="pillar pane" data-reveal="rise" data-live>
@@ -163,10 +164,10 @@
 							<div class="expiry" data-expiry><i class="expiry-mark"></i><span>1 day</span><span>7 days</span><span>30 days</span></div>
 						</div>
 						<p class="pillar-label">Shared links</p>
-						<h3>A song, an album or a playlist, for anyone with the link</h3>
+						<h3>A song, album or playlist by link</h3>
 						<p>
-							It plays that one item, with its cover and the original file, and shows both when pasted into a chat.
-							Withdraw it, and streams playing through it stop.
+							A link plays a song, an album or a playlist without an account, using the original file and its cover.
+							Withdraw the link and streams already playing through it stop.
 						</p>
 						<dl class="pillar-facts">
 							<div><dt>Lasts</dt><dd>1, 7 or 30 days</dd></div>
@@ -185,9 +186,8 @@
 						<p class="pillar-label">Karaoke</p>
 						<h3>Turn the vocals down on any song</h3>
 						<p>
-							A song's menu plays it as karaoke: your server finds the vocals in it with an open model and turns them down
-							to a tenth, and the tracks after it play the same way. Apple Music Sing does this for Apple's catalogue; here
-							it works on your own files.
+							When enabled, a song's menu can play it as karaoke. Your server finds the vocals with Open-Unmix and
+							turns them down to a tenth, and the tracks after it play the same way.
 						</p>
 						<dl class="pillar-facts">
 							<div><dt>Model</dt><dd>Open-Unmix, MIT</dd></div>
@@ -207,10 +207,10 @@
 							</span>
 						</div>
 						<p class="pillar-label">Security</p>
-						<h3>Your music server stays off the internet</h3>
+						<h3>Your music server stays private</h3>
 						<p>
-							The browser only talks to Heddohon, which fetches every byte from the music server. Its address appears in
-							no page, script or error. The details are in
+							The browser only talks to Heddohon. Heddohon fetches every byte from the music server, and the music
+							server's address appears in no page, script or error. The details are in
 							<a href="https://github.com/zorcerer/heddohon/blob/release/SECURITY.md">SECURITY.md</a>.
 						</p>
 						<dl class="pillar-facts">
@@ -226,7 +226,7 @@
 			</section>
 
 			<section id="player" class="section">
-				<h2 class="section-head" data-reveal="sweep"><span class="index">02</span>And the player itself<span class="rule"></span></h2>
+				<h2 class="section-head" data-reveal="sweep">Player<span class="rule"></span></h2>
 				<div class="bento">
 					<article class="cell cell--12 pane" data-reveal="rise" data-live>
 						<!-- The tracks are those of the Album screenshot below. -->
@@ -239,7 +239,7 @@
 							</ol>
 						</div>
 						<h3>Play anything from the keyboard</h3>
-						<p>In Terminal, press <code>⌘K</code> or <code>Ctrl K</code> anywhere and type what you want to hear: <code>play</code> and a name starts the best match. Queueing, mixes, seeking and the volume work the same way. AI assistants that speak MCP can search your library and make playlists with a token you give them.</p>
+						<p>In Terminal, press <code>⌘K</code> or <code>Ctrl K</code> and type what you want to hear. <code>play</code> and a name starts the best match; queueing, mixes, seeking, the volume, settings and the equaliser use the same command line. AI assistants over MCP can search the library and make playlists with a token you create.</p>
 					</article>
 					<article class="cell cell--5 pane" data-reveal="rise" data-live>
 						<div class="vig vig-quality" aria-hidden="true">
@@ -247,7 +247,7 @@
 							<div class="seek"><i></i></div>
 						</div>
 						<h3>Original files</h3>
-						<p>Up to FLAC 24/192, or transcoded to MP3, Opus or AAC. Casts to Chromecast and AirPlay.</p>
+						<p>Up to FLAC 24/192, or transcoded by the music server to MP3, Opus or AAC. Casts to Chromecast and AirPlay.</p>
 					</article>
 					<article class="cell cell--7 pane" data-reveal="rise">
 						<div class="vig vig-tint" role="group" aria-label="Colour the page as a cover would">
@@ -259,7 +259,7 @@
 							<button class="swatch" type="button" aria-pressed="false" aria-label="Violet" data-h="276" data-s="34" data-l="56" style="--h: 276"></button>
 							<button class="swatch" type="button" aria-pressed="false" aria-label="Rose" data-h="338" data-s="38" data-l="54" style="--h: 338"></button>
 						</div>
-						<h3>Four themes, coloured by the artwork</h3>
+						<h3>Four themes</h3>
 						<p>Terminal, Liquid, Paper and Phosphor. In each, the accent is the colour of the cover that is playing. This page does the same; press a square above to colour it by hand, or switch the theme in the top bar. Terminal comes with ten colour schemes, and more can be added as files, for any of the four.</p>
 					</article>
 					<article class="cell cell--4 pane" data-reveal="rise" data-live>
@@ -297,8 +297,8 @@
 								<i style="--v: 0.2"></i><i style="--v: 0.02"></i><i style="--v: 0.02"></i><i style="--v: 0.02"></i><i style="--v: 0.02"></i><i style="--v: 0.02"></i><i style="--v: 0.08"></i><i style="--v: 0.22"></i><i style="--v: 0.5"></i><i style="--v: 0.43"></i><i style="--v: 0.6"></i><i style="--v: 0.04"></i><i style="--v: 0.18"></i><i style="--v: 0.36"></i><i style="--v: 0.08"></i><i style="--v: 0.03"></i><i style="--v: 0.29"></i><i style="--v: 0.33"></i><i style="--v: 0.63"></i><i style="--v: 0.69"></i><i style="--v: 0.77"></i><i style="--v: 0.57"></i><i class="peak" style="--v: 1"></i><i style="--v: 0.33"></i>
 							</div>
 						</div>
-						<h3>Your listening, on your server</h3>
-						<p>Every play kept on your server: top artists, albums and hours, a recap of the year or the month to share as a picture, what you played on this day in earlier years, and daily mixes made from it. Export it as CSV or JSON.</p>
+						<h3>Listening history on your server</h3>
+						<p>Every play is kept on your server: top artists, albums and hours, a recap of the year or any period to share as a picture, what you played on this day in earlier years, and daily mixes made from it. Export it as CSV or JSON.</p>
 					</article>
 					<article class="cell cell--7 pane" data-reveal="rise" data-live>
 						<!-- The names are made up. The tracks are the ones playing in the screenshots below. -->
@@ -317,7 +317,7 @@
 							</div>
 							<div class="heads-pill"><span class="bars"><i></i><i></i><i></i></span><span class="faces"><i></i><i></i><i></i></span></div>
 						</div>
-						<h3>See what the others are playing</h3>
+						<h3>Listening now and profiles</h3>
 						<p>Accounts that turn it on see what each other is playing, and can play or queue it themselves. Each has a profile page with four albums they pick, and a link to show it to anyone.</p>
 					</article>
 					<article class="cell cell--7 pane" data-reveal="rise" data-live>
@@ -331,7 +331,7 @@
 							</ol>
 						</div>
 						<h3>Sound analysis on your own server</h3>
-						<p>Heddohon can measure each song once, on its own server: its loudness, tempo, key and how it sounds. It then levels the volume of files that carry no ReplayGain, fills a short "You might like" shelf with albums that sound alike, and shows tempo and key in a song's details. It reads music through your music server and writes nothing back to it.</p>
+						<p>Heddohon can measure each song once: its loudness, tempo, key and how it sounds. It then levels the volume of files that carry no ReplayGain, fills a short "You might like" shelf with albums that sound alike, and shows tempo and key in a song's details. It reads music through your music server and writes nothing back to it.</p>
 					</article>
 					<article class="cell cell--5 pane" data-reveal="rise" data-live>
 						<!-- One listener, as Discord lists an activity: the app's name, the song and the artist. -->
@@ -354,14 +354,14 @@
 								<li><span>Genre is not “Audiobook”</span><i>rule</i></li>
 							</ol>
 						</div>
-						<h3>Playlists that fill themselves</h3>
+						<h3>Smart playlists</h3>
 						<p>Smart playlists from rules on play count, last played, genre, year, rating and more, kept up by Navidrome, and by Heddohon on Jellyfin. Import a playlist from M3U, CSV, Apple Music or Spotify, see what was found in your library before it is made, and download any as M3U or CSV.</p>
 					</article>
 				</div>
 			</section>
 
 			<section id="screens" class="section">
-				<h2 class="section-head" data-reveal="sweep"><span class="index">03</span>Screens<span class="rule"></span></h2>
+				<h2 class="section-head" data-reveal="sweep">Screens<span class="rule"></span></h2>
 				<div class="viewer pane" data-tint data-viewer data-live data-reveal="rise">
 					<div class="viewer-top">
 						<div class="tabs" role="tablist" aria-label="Screens">
@@ -411,7 +411,7 @@
 						<img data-for="terminal" src="assets/shots/phone-player.jpg" width="786" height="1704" alt="The full player on a phone, with the cover filling the top of the screen" loading="lazy" />
 						<img data-for="dark" src="assets/shots/phone-player-liquid.jpg" width="786" height="1704" alt="The full player on a phone, with the cover filling the top of the screen" loading="lazy" />
 						<img data-for="light" src="assets/shots/phone-player-paper.jpg" width="786" height="1704" alt="The full player on a phone, with the cover filling the top of the screen" loading="lazy" />
-						<figcaption>Pulled up from it, and down to close</figcaption>
+						<figcaption>Pulled up from the dock, and down to close</figcaption>
 					</figure>
 					<div class="phones-text" data-reveal="rise">
 						<h3>On a phone</h3>
@@ -438,7 +438,7 @@
 			</section>
 
 			<section id="install" class="section">
-				<h2 class="section-head" data-reveal="sweep"><span class="index">04</span>Install<span class="rule"></span></h2>
+				<h2 class="section-head" data-reveal="sweep">Install<span class="rule"></span></h2>
 				<div class="install">
 					<div class="terminal pane" data-reveal="rise">
 						<div class="terminal-top">
@@ -456,13 +456,13 @@ docker compose logs heddohon</code></pre>
 						<div data-reveal="rise"><dt>Tags</dt><dd><code>latest</code> is the newest release. <code>dev</code> is built from the <code>dev</code> branch once a day when it has changed and passed the test suites.</dd></div>
 						<div data-reveal="rise"><dt>Unraid</dt><dd>Listed in Community Applications, from the template in <a href="https://github.com/zorcerer/heddohon/blob/release/templates/heddohon.xml"><code>templates/heddohon.xml</code></a>.<br /><a class="key key--small" href="https://ca.unraid.net/apps/heddohon-0bp7lm80vkr69w"><span>Install on Unraid</span></a></dd></div>
 						<div data-reveal="rise"><dt>Apps</dt><dd>For Linux an AppImage, for Windows an installer and a portable <code>.exe</code> (not signed), and for Android an experimental APK. Each opens the server you run, and all are files on the <a href="https://github.com/zorcerer/heddohon/releases/latest">latest release</a>. <a href="https://github.com/zorcerer/heddohon/wiki/Apps">More about them</a>.</dd></div>
-						<div data-reveal="rise"><dt>No Docker</dt><dd>On Node 22 or later: <code>npm ci && npm run build && node build/index.js</code></dd></div>
+						<div data-reveal="rise"><dt>From source</dt><dd>On Node 22 or later: <code>npm ci && npm run build && node build/index.js</code></dd></div>
 					</dl>
 				</div>
 			</section>
 
 			<section id="docs" class="section">
-				<h2 class="section-head" data-reveal="sweep"><span class="index">05</span>Documentation<span class="rule"></span></h2>
+				<h2 class="section-head" data-reveal="sweep">Documentation<span class="rule"></span></h2>
 				<ul class="docs">
 					<li data-reveal="rise"><a href="https://github.com/zorcerer/heddohon/blob/release/SETUP.md"><span>Setup</span><span class="leader"></span><em>Starting it, the setup page, and putting it on the internet</em></a></li>
 					<li data-reveal="rise"><a href="https://github.com/zorcerer/heddohon/wiki/Configuration"><span>Configuration</span><span class="leader"></span><em>Environment variables, reverse proxies, PostgreSQL, Unraid</em></a></li>
