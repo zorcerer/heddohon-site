@@ -201,14 +201,12 @@ await seedPlays(wryWay);
 let current;
 
 /**
- * Three files a shot, one in each theme: `name.jpg` in Terminal, as the app
- * is served, `name-liquid.jpg` and `name-paper.jpg`. A theme is CSS under
- * `data-theme` on the root, so the second and third are the same page a
- * second later with the attribute changed, not another visit: the track, the
- * scroll and what is open are the first's. Liquid and Paper are stored as
- * `dark` and `light`.
- *
- * A release before Terminal is served in Liquid, and its first file is Liquid.
+ * Three files a shot, one in each theme: `name.jpg` in Terminal,
+ * `name-liquid.jpg` in Liquid and `name-paper.jpg` in Paper. A theme is CSS
+ * under `data-theme` on the root, so each is the same page a second later with
+ * the attribute changed, not another visit: the track, the scroll and what is
+ * open are the first's. Liquid and Paper are stored as `dark` and `light`; the
+ * app is served in Liquid by default, and an older release in Terminal.
  */
 async function shoot(page, name) {
 	// The player holds a connection open, so the network never goes idle; wait
@@ -223,13 +221,15 @@ async function shoot(page, name) {
 	// a new track's title resolves over 340ms in Terminal.
 	await page.waitForTimeout(1600);
 	const served = await page.evaluate(() => document.documentElement.dataset.theme);
-	await page.screenshot({ path: `${OUT}/${name}.jpg`, type: 'jpeg', quality: 86 });
-	for (const [theme, suffix] of [['dark', 'liquid'], ['light', 'paper']]) {
-		if (theme === served) continue;
-		await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), theme);
-		// Controls ease to the new theme's colours over 220ms.
-		await page.waitForTimeout(1000);
-		await page.screenshot({ path: `${OUT}/${name}-${suffix}.jpg`, type: 'jpeg', quality: 86 });
+	let showing = served;
+	for (const [theme, suffix] of [['terminal', ''], ['dark', '-liquid'], ['light', '-paper']]) {
+		if (theme !== showing) {
+			await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), theme);
+			showing = theme;
+			// Controls ease to the new theme's colours over 220ms.
+			await page.waitForTimeout(1000);
+		}
+		await page.screenshot({ path: `${OUT}/${name}${suffix}.jpg`, type: 'jpeg', quality: 86 });
 	}
 	await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), served);
 	await page.waitForTimeout(400);

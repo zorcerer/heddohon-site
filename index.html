@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="terminal">
+<html lang="en" data-theme="dark">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -8,11 +8,11 @@
 			name="description"
 			content="Heddohon is a web music player you host yourself, for Navidrome, Subsonic and Jellyfin. Original files up to FLAC 24/192, synced lyrics, shared links and listening together."
 		/>
-		<meta name="theme-color" content="#08090a" />
+		<meta name="theme-color" content="#0b0c0f" />
 		<link rel="canonical" href="https://heddohon.app/" />
 		<link rel="icon" href="assets/favicon.svg" />
 		<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-		<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+		<link id="face-preload" rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://heddohon.app/" />
@@ -21,26 +21,20 @@
 		<meta property="og:image" content="https://heddohon.app/assets/social-preview.png" />
 		<meta name="twitter:card" content="summary_large_image" />
 
-		<!-- The page is Terminal unless another theme was chosen here before. That
-		     one is applied before the first paint, so Paper does not arrive as a
-		     flash of Terminal. Liquid is stored as `liquid`: `dark`, which a visit
-		     before Terminal existed may have stored, is not a choice of it. `js`
+		<!-- The page is Liquid unless another theme was chosen here before. That
+		     one is applied before the first paint, so Terminal or Paper does not
+		     arrive as a flash of Liquid. Liquid is stored as `liquid`; an older
+		     `dark`, from a visit before Terminal existed, is left to Liquid. `js`
 		     hides what `site.js` brings in on scroll; it is taken off again after
 		     3 seconds if that script never ran, so the page is not left with
 		     parts of it hidden. -->
 		<script>
 			try {
 				var saved = localStorage.getItem('hh-theme');
-				if (saved === 'light' || saved === 'liquid') {
-					document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
-					// Those two are set in Manrope; the mono above is Terminal's face and every theme's figures.
-					var face = document.createElement('link');
-					face.rel = 'preload';
-					face.as = 'font';
-					face.type = 'font/woff2';
-					face.crossOrigin = '';
-					face.href = 'assets/fonts/manrope-latin-wght-normal.woff2';
-					document.head.appendChild(face);
+				if (saved === 'terminal' || saved === 'light' || saved === 'liquid') {
+					document.documentElement.dataset.theme = saved === 'terminal' ? 'terminal' : saved === 'light' ? 'light' : 'dark';
+					// Terminal is set in the mono face; Liquid and Paper are in Manrope.
+					if (saved === 'terminal') document.getElementById('face-preload').href = 'assets/fonts/jetbrains-mono-latin-wght-normal.woff2';
 				}
 			} catch {}
 			document.documentElement.classList.add('js');

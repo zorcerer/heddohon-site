@@ -10,8 +10,8 @@ static file server, for example `docker run --rm -p 8080:80 -v "$PWD":/usr/share
 It follows the application's [design notes](https://github.com/zorcerer/heddohon/wiki/Design-notes):
 a colourless ground, and every hue taken from artwork. `site.js` samples the
 screenshot nearest the middle of the viewport and writes `--art-h/s/l` on the
-root, so the page changes colour as it scrolls. The page opens in Terminal, the
-application's default theme, and the top bar switches to Liquid and to Paper;
+root, so the page changes colour as it scrolls. The page opens in Liquid, the
+application's default theme, and the top bar switches to Terminal and to Paper;
 the choice is stored in `localStorage`.
 
 The radii (`--r-sm` to `--r-xl`), the typefaces and the motion tokens

@@ -144,7 +144,8 @@ const GROUND = { terminal: '#08090a', dark: '#0b0c0f', light: '#f0e7d5' };
 // The switch goes round the three, from whichever is showing.
 const NEXT = { terminal: 'dark', dark: 'light', light: 'terminal' };
 // What is kept for a theme. Liquid is kept as `liquid`: a visit before Terminal
-// existed may have kept `dark`, which the page does not take as a choice of it.
+// existed may have kept `dark`, which the page does not take as a choice of it
+// and opens in Liquid.
 const KEPT = { terminal: 'terminal', dark: 'liquid', light: 'light' };
 const themeColour = document.querySelector('meta[name="theme-color"]');
 function applyTheme(theme) {
@@ -208,7 +209,7 @@ const veil = document.querySelector('.veil');
 let turning = false;
 document.querySelector('.theme')?.addEventListener('click', (event) => {
 	if (turning) return;
-	const next = NEXT[root.dataset.theme] ?? 'terminal';
+	const next = NEXT[root.dataset.theme] ?? 'dark';
 	try {
 		localStorage.setItem('hh-theme', KEPT[next]);
 	} catch {}

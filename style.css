@@ -3207,7 +3207,7 @@ h1 span {
 
 /* ── Terminal ───────────────────────────────────────────────────────────── */
 /*
- * The app's third theme and its default, and so this page's. Its rules are in
+ * The app's third theme, offered here under the switch. Its rules are in
  * `src/lib/styles/terminal.css` in zorcerer/heddohon, and the values below are
  * copied from there under the same names: flat panes on hairlines over a
  * ground of #08090a, JetBrains Mono, a dot grid behind the page, one 6px
