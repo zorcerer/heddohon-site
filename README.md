@@ -38,7 +38,8 @@ or follows the scroll.
 | `site.js` | Artwork tint, theme switch, sleeve tilt, what arrives on scroll, the scenes in the cards, the screens, the terminal, copy button |
 | `assets/fonts/` | Geist, Manrope and JetBrains Mono (latin subset, variable), SIL OFL 1.1 |
 | `assets/shots/` | Screenshots in Terminal, in Liquid (`-liquid`) and in Paper (`-paper`), made by `screenshots/run.sh` |
-| `screenshots/` | The scripts that make them |
+| `assets/social-preview.png` | The link card, rendered from the Terminal album and phone captures |
+| `screenshots/` | The scripts that make the captures |
 | `CNAME` | The custom domain for GitHub Pages |
 
 ## Screenshots
@@ -57,7 +58,8 @@ for the next run), starts a Navidrome and a Heddohon on a network of their own,
 scans the library, and captures five desktop pages at 1440x960 and two phone
 pages at 393x852 with Playwright. Each is taken three times: `name.jpg` in Terminal,
 `name-liquid.jpg` in Liquid and `name-paper.jpg` in Paper, the same page a
-second later with the theme changed.
+second later with the theme changed. The mock total advances between those
+captures, so the page calls it about 530 plays rather than an exact total.
 The site shows the one that matches its own theme. The plays behind `listening.jpg` are mock:
 `capture.mjs` writes about 2,700 of them, spread over 150 days, into
 Heddohon's database. The servers, their data and the network are
