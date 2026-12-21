@@ -3,6 +3,12 @@
 
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Theme and font changes alter the links' widths. Each marker registers its
+// own measurement here, and every change reads all of them again.
+const placements = new Set();
+const remeasure = () => {
+	for (const place of placements) place();
+};
 
 // The app's motion tokens (`client/motion.ts`), for the Web Animations API and
 // for timers, neither of which reads a custom property.
@@ -153,6 +159,7 @@ function applyTheme(theme) {
 	themeColour?.setAttribute('content', GROUND[theme]);
 	// The captures change with the theme, and the room takes the new one's colour.
 	pick();
+	remeasure();
 }
 
 /*
@@ -170,18 +177,24 @@ function warm(theme) {
 applyTheme(root.dataset.theme);
 
 /*
- * Each theme is set in its own face: Terminal in the mono, Liquid and Paper
- * in Manrope. The page has fetched the one it opened in. The other is
- * fetched once the page has loaded, so a switch draws the new theme in its
- * own face from its first frame, and not in the system's until the file
- * arrives.
+ * Each theme is set in its own interface face: Terminal in Geist, Liquid and
+ * Paper in Manrope. Terminal's figures use Heddohon Terminal, loaded with its
+ * interface face. The page has fetched the face it opened in. The others are
+ * fetched once the page has loaded, so a switch draws the new theme in its own
+ * face from its first frame, and not in the system's until the file arrives.
  */
 const FACE = {
-	terminal: "600 1em 'Heddohon Terminal'",
+	terminal: "600 1em 'Geist Variable'",
 	dark: "600 1em 'Manrope Variable'",
 	light: "600 1em 'Manrope Variable'"
 };
-const fetchFace = (theme) => document.fonts?.load(FACE[theme]).catch(() => {}) ?? Promise.resolve();
+const fetchFace = (theme) => {
+	const faces = [FACE[theme]];
+	if (theme === 'terminal') faces.push("500 1em 'Heddohon Terminal'");
+	return Promise.all(faces.map((face) => document.fonts?.load(face)))
+		.catch(() => {})
+		.then(remeasure);
+};
 /* A switch pressed before that waits for the face, for 300ms at most. */
 const faceSoon = (theme) => Promise.race([fetchFace(theme), new Promise((done) => setTimeout(done, 300))]);
 const otherFaces = () => Object.keys(FACE).forEach(fetchFace);
@@ -340,6 +353,7 @@ function place() {
 	marker.style.setProperty('--x', `${link.offsetLeft + inset}px`);
 	marker.style.setProperty('--w', String(link.offsetWidth - inset * 2));
 }
+placements.add(place);
 
 let queued = false;
 function onScroll() {
@@ -542,6 +556,7 @@ for (const viewer of document.querySelectorAll('[data-viewer]')) {
 		mark?.style.setProperty('--x', `${tab.offsetLeft}px`);
 		mark?.style.setProperty('--w', `${tab.offsetWidth}px`);
 	};
+	placements.add(placeMark);
 
 	// Starts the six seconds again: the animation is taken off and put back
 	// with a style read between.
@@ -580,10 +595,10 @@ for (const viewer of document.querySelectorAll('[data-viewer]')) {
 	timer?.addEventListener('animationend', () => show(at + 1, false));
 
 	placeMark();
-	document.fonts?.ready.then(placeMark);
 	addEventListener('resize', placeMark);
 	if (!reducedMotion.matches) viewer.classList.add('auto');
 }
+document.fonts?.ready.then(remeasure);
 
 /* ── The terminal ──────────────────────────────────────────────────────── */
 /*

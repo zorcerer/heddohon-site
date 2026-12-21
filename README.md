@@ -18,10 +18,12 @@ The radii (`--r-sm` to `--r-xl`), the typefaces and the motion tokens
 (`--dur-press` 120ms, `--dur-hover` 220ms, `--dur-state` 340ms, `--dur-travel`
 480ms, `--dur-colour` 900ms, and the out, exit and spring curves) are copied
 from the application's `src/lib/styles/app.css`, with Terminal's own values
-(6px corners, `--dur-hover` 90ms, the dot grid) from `terminal.css`, and so are the animations
-built on them: the heading sweep, the list rise, the press ripple, the playing
-bars, the badge swap, the reactions and the aurora. A change to those in the
-application is copied here by hand.
+(14px panels, 12px cards, 8px controls, `--dur-hover` 140ms and the dot grid)
+from `terminal.css`. Terminal uses Geist for interface and display type, with
+JetBrains Mono for figures, paths and command-line details. The animations
+built on these tokens are copied too: the heading sweep, the list rise, the
+press ripple, the playing bars, the badge swap, the reactions and the aurora.
+A change to those in the application is copied here by hand.
 
 The page is whole without the script: the screens are four figures down the
 page and nothing is hidden. Under `prefers-reduced-motion` nothing loops, types
@@ -34,7 +36,7 @@ or follows the scroll.
 | `index.html` | The page |
 | `style.css` | Tokens from the app's `app.css` and `terminal.css`, and the page's layout |
 | `site.js` | Artwork tint, theme switch, sleeve tilt, what arrives on scroll, the scenes in the cards, the screens, the terminal, copy button |
-| `assets/fonts/` | Manrope and JetBrains Mono (latin subset, variable), SIL OFL 1.1 |
+| `assets/fonts/` | Geist, Manrope and JetBrains Mono (latin subset, variable), SIL OFL 1.1 |
 | `assets/shots/` | Screenshots in Terminal, in Liquid (`-liquid`) and in Paper (`-paper`), made by `screenshots/run.sh` |
 | `screenshots/` | The scripts that make them |
 | `CNAME` | The custom domain for GitHub Pages |

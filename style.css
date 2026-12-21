@@ -23,6 +23,14 @@
 }
 
 @font-face {
+	font-family: 'Geist Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('assets/fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
 	font-family: 'JetBrains Mono Variable';
 	font-style: normal;
 	font-display: swap;
@@ -3209,10 +3217,12 @@ h1 span {
 /*
  * The app's third theme, offered here under the switch. Its rules are in
  * `src/lib/styles/terminal.css` in zorcerer/heddohon, and the values below are
- * copied from there under the same names: flat panes on hairlines over a
- * ground of #08090a, JetBrains Mono, a dot grid behind the page, one 6px
- * radius, no blur and no shadow. The accent is still the artwork's hue, here
- * the screenshot nearest the middle of the window; the room is not lit by it.
+ * copied from there under the same names: opaque matte panels over #08090a,
+ * Geist for interface and display type, JetBrains Mono for figures, paths and
+ * command-line details, 14px panels, 12px cards, 8px controls, hairline borders
+ * and neutral shadows. A dot grid sits behind the page. The accent is still the
+ * artwork's hue, here the screenshot nearest the middle of the window; the room
+ * is not lit by it.
  *
  * Tokens are on `:root[data-theme='terminal']`, two selectors deep, so they
  * win over `:root` above. Everything else is under `[data-theme='terminal']`
@@ -3220,11 +3230,10 @@ h1 span {
  */
 
 /*
- * JetBrains Mono at 92 percent of its size, under a name of its own. A mono
- * face is about a fifth wider than Manrope at the same size, and every size
- * on this page was chosen for Manrope; `size-adjust` scales the glyphs inside
- * the face and leaves those figures alone. The file is the one above, so it
- * is fetched once. Safari before 17 ignores `size-adjust`.
+ * JetBrains Mono at 92 percent of its size, under a name of its own, for
+ * figures, paths and command-line details. `size-adjust` scales the glyphs
+ * inside the face and leaves the layout figures alone. The file is the one
+ * above, so it is fetched once. Safari before 17 ignores `size-adjust`.
  */
 @font-face {
 	font-family: 'Heddohon Terminal';
@@ -3236,51 +3245,53 @@ h1 span {
 }
 
 :root[data-theme='terminal'] {
-	--font-display: 'Heddohon Terminal', 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
-	--font-ui: 'Heddohon Terminal', 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+	--font-display: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-ui: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'Heddohon Terminal', 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 	--display-weight: 600;
 	--display-tracking: -0.02em;
 
-	--r-xl: 0.375rem;
-	--r-lg: 0.375rem;
-	--r-md: 0.375rem;
-	--r-sm: 0.25rem;
-	--r-pill: 0.1875rem;
+	--r-xl: 0.875rem;
+	--r-lg: 0.75rem;
+	--r-md: 0.5rem;
+	--r-sm: 0.5rem;
+	--r-pill: 999px;
 
 	--bg-base: #08090a;
 	--bg-sunken: #060708;
-	--bg-surface: #0d0e10;
-	--bg-raised: #14161a;
-	--bg-hover: #1b1e22;
+	--bg-surface: #111318;
+	--bg-raised: #191d24;
+	--bg-hover: #222731;
+	--bg-active: #2b323d;
 
-	--text-strong: #e6e8ea;
-	--text-default: #b9bdc2;
-	--text-muted: #8a9097;
-	--text-faint: #7c828a;
+	--text-strong: #edf0f4;
+	--text-default: #c2c7d0;
+	--text-muted: #949ba8;
+	--text-faint: #858c99;
 
-	--border-hairline: #1d2024;
-	--border-strong: #2a2e33;
+	--border-hairline: #252a33;
+	--border-strong: #363e4a;
 
 	--accent: hsl(var(--art-h) min(calc(var(--art-s) + 14%), 52%) 70%);
 	--accent-strong: hsl(var(--art-h) min(calc(var(--art-s) + 18%), 56%) 80%);
 	--accent-quiet: hsl(var(--art-h) min(calc(var(--art-s) + 6%), 44%) 30%);
 	--accent-contrast: #0a0b0c;
 
-	/* Nothing casts a shadow. Written as shadows of no size, since the tokens
-	   are used inside shadow lists. */
-	--shadow-mid: 0 0 0 0 transparent;
-	--float-shadow: 0 0 0 0 transparent;
+	--shadow-mid: 0 6px 18px -12px rgb(0 0 0 / 0.7);
+	--float-shadow:
+		0 14px 36px -24px rgb(0 0 0 / 0.85),
+		0 2px 8px -5px rgb(0 0 0 / 0.5);
 
-	/* The glass tokens, set to what an opaque pane is. */
+	/* The glass tokens, set to what an opaque matte panel is. */
 	--glass-base: 100%;
 	--glass-tint: 0%;
 	--glass-blur: none;
 	--pane-base: 100%;
-	--control-face: transparent;
+	--control-face: var(--bg-raised);
 	--control-blur: none;
 	--text-muted-through: var(--text-muted);
 	--text-faint-through: var(--text-faint);
-	--glass-edge: var(--border-strong);
+	--glass-edge: var(--border-hairline);
 	--glass-sheen: transparent;
 
 	--text-shade: none;
@@ -3289,8 +3300,8 @@ h1 span {
 	--ambience-strength: 0%;
 	--aurora-strength: 0;
 
-	/* Hover answers in 90ms, and nothing overshoots. */
-	--dur-hover: 90ms;
+	/* Hover answers in 140ms, and nothing overshoots. */
+	--dur-hover: 140ms;
 	--ease-spring: var(--ease-out);
 
 	/* The dot grid: a 1px dot every 14px, in the text colour at 7 percent. */
@@ -3323,35 +3334,37 @@ h1 span {
 	display: none;
 }
 
-[data-theme='terminal'] ::selection {
-	background: var(--accent);
-	color: var(--accent-contrast);
+[data-theme='terminal'] body {
+	line-height: 1.5;
 }
 
-/* A pane: opaque, one step above the ground, with a hairline. The bar carries
-   the dot grid, as the rail and the player do in the app. */
+[data-theme='terminal'] ::selection {
+	background: color-mix(in srgb, var(--accent) 30%, transparent);
+	color: var(--text-strong);
+}
+
+/* A pane: opaque matte, one step above the ground, with a hairline and a
+   neutral depth shadow. */
 [data-theme='terminal'] .glass,
 [data-theme='terminal'] .pane {
 	background-color: var(--bg-surface);
 	background-image: none;
+	border-color: var(--border-hairline);
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
-	box-shadow: none;
+	box-shadow: var(--shadow-mid);
 }
 
-[data-theme='terminal'] .bar {
-	background-image: var(--dots);
-	background-size: var(--dots-size);
+[data-theme='terminal'] .float,
+[data-theme='terminal'] .viewer,
+[data-theme='terminal'] .terminal {
+	box-shadow: var(--float-shadow);
 }
 
-[data-theme='terminal'] .float {
-	box-shadow: none;
-}
-
-/* Under the pointer a pane takes the accent on its hairline, where the other
-   themes pool the room's colour under it. */
 [data-theme='terminal'] .pane {
-	transition: border-color var(--transition);
+	transition:
+		background-color var(--transition),
+		border-color var(--transition);
 }
 
 [data-theme='terminal'] .pane::before {
@@ -3360,63 +3373,82 @@ h1 span {
 
 @media (hover: hover) {
 	[data-theme='terminal'] .pane:hover {
-		border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
+		border-color: var(--border-strong);
+	}
+
+	[data-theme='terminal'] .pillar:hover,
+	[data-theme='terminal'] .cell:hover {
+		translate: none;
 	}
 }
 
-/*
- * A key is its label between brackets, in lower case, with no face and no
- * edge, as a button is in the app. The brackets have an empty alternative
- * text, so they are drawn and not read as part of the name; the first
- * declaration is for Safari before 17.4. The closing one is the `::after`
- * that draws the press in the other themes: here a press changes the ground
- * under the label.
- */
+/* A key is a matte control with a hairline, a neutral hover surface and an
+   accent focus edge. The press ripple, ring and label scale are Liquid's. */
 [data-theme='terminal'] .key {
-	gap: 0.4rem;
-	padding: 0 0.25rem;
-	border: 0;
-	background: none;
+	gap: var(--space-2);
+	padding: 0 1.1rem;
+	border: 1px solid var(--border-strong);
+	border-radius: var(--r-sm);
+	background: var(--bg-raised);
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
 	box-shadow: none;
-	color: var(--text-strong);
+	color: var(--text-default);
 	font-weight: 500;
-	text-transform: lowercase;
+	text-transform: none;
+	transition:
+		background-color var(--transition),
+		border-color var(--transition),
+		color var(--transition);
 }
 
 [data-theme='terminal'] .key::before,
 [data-theme='terminal'] .key::after {
-	position: static;
-	inset: auto;
-	background: none;
-	color: var(--text-faint);
-	transition: color var(--transition);
+	content: none;
 }
 
-[data-theme='terminal'] .key::before {
-	content: '[';
-	content: '[' / '';
+[data-theme='terminal'] .key:has(> svg:only-child) {
+	padding: 0 0.8rem;
+	color: var(--text-muted);
 }
 
-[data-theme='terminal'] .key::after {
-	content: ']';
-	content: ']' / '';
-}
-
-[data-theme='terminal'] .key:hover,
-[data-theme='terminal'] .key:focus-visible {
-	color: var(--accent);
+[data-theme='terminal'] .key:hover {
+	border-color: var(--text-faint);
+	background: var(--bg-hover);
 	box-shadow: none;
+	color: var(--text-strong);
+	text-shadow: none;
 }
 
-[data-theme='terminal'] .key:hover::before,
-[data-theme='terminal'] .key:hover::after {
-	color: var(--accent);
+[data-theme='terminal'] .key:focus-visible {
+	border-color: var(--accent);
+	box-shadow: none;
+	color: var(--text-strong);
 }
 
 [data-theme='terminal'] .key:active {
-	background: var(--bg-hover);
+	border-color: var(--text-faint);
+	background: var(--bg-active);
+	color: var(--text-strong);
+}
+
+[data-theme='terminal'] .key:has(> svg:only-child):hover,
+[data-theme='terminal'] .key:has(> svg:only-child):focus-visible,
+[data-theme='terminal'] .key:has(> svg:only-child):active {
+	color: var(--text-strong);
+}
+
+[data-theme='terminal'] .bar .key {
+	padding: 0 0.8rem;
+}
+
+[data-theme='terminal'] .key--small {
+	padding: 0 0.75rem;
+}
+
+[data-theme='terminal'] .key.copy.done {
+	border-color: var(--accent);
+	color: var(--accent);
 }
 
 [data-theme='terminal'] .key.pressed {
@@ -3431,50 +3463,78 @@ h1 span {
 
 /* The one filled key: the accent, with its label in the dark tone. */
 [data-theme='terminal'] .key--primary {
-	padding: 0 1.1rem;
+	border-color: var(--accent);
 	background: var(--accent);
 	color: var(--accent-contrast);
 	font-weight: 600;
 }
 
-[data-theme='terminal'] .key--primary::before,
-[data-theme='terminal'] .key--primary::after {
-	content: none;
-}
-
 [data-theme='terminal'] .key--primary:hover,
 [data-theme='terminal'] .key--primary:focus-visible,
 [data-theme='terminal'] .key--primary:active {
+	border-color: var(--accent-strong);
 	background: var(--accent-strong);
 	color: var(--accent-contrast);
 }
 
-/* A key that is a glyph alone (the link to the source) has no brackets. */
-[data-theme='terminal'] .key:has(> svg:only-child) {
-	padding: 0 0.6rem;
-	color: var(--text-muted);
+/* The section showing is a soft accent pill with a hairline. The marker keeps
+   its travel from Liquid, with Terminal's settling curve. */
+[data-theme='terminal'] .bar nav {
+	isolation: isolate;
 }
 
-[data-theme='terminal'] .key:has(> svg:only-child)::before,
-[data-theme='terminal'] .key:has(> svg:only-child)::after {
-	content: none;
+[data-theme='terminal'] .bar nav a {
+	position: relative;
 }
 
-/* The section showing, in the bar: the accent, where the other themes light
-   the word. */
 [data-theme='terminal'] .bar nav a.here {
 	color: var(--accent);
+	text-shadow: none;
+}
+
+[data-theme='terminal'] .marker {
+	top: 0.25rem;
+	bottom: 0.25rem;
+	left: -12px;
+	z-index: -1;
+	width: calc(var(--w) * 1px + 24px);
+	height: auto;
+	border-radius: var(--r-sm);
+	background: color-mix(in srgb, var(--accent) 10%, transparent);
+	box-shadow: inset 0 0 0 1px var(--border-hairline);
+	scale: none;
+	transition:
+		translate var(--dur-travel) var(--ease-spring),
+		width var(--dur-travel) var(--ease-spring),
+		opacity var(--dur-hover) var(--ease-out);
+}
+
+/* Interface labels use Geist. Mono remains on figures, paths and commands. */
+[data-theme='terminal'] .eyebrow,
+[data-theme='terminal'] .chip,
+[data-theme='terminal'] .ticker-run span,
+[data-theme='terminal'] .pillar-label,
+[data-theme='terminal'] .stem-name,
+[data-theme='terminal'] .vig-route,
+[data-theme='terminal'] .vig-servers,
+[data-theme='terminal'] .post-who b,
+[data-theme='terminal'] .embed-foot,
+[data-theme='terminal'] .facts dt,
+[data-theme='terminal'] .pillar-facts dd {
+	font-family: var(--font-ui);
+	letter-spacing: 0;
+}
+
+[data-theme='terminal'] .chip.mono,
+[data-theme='terminal'] .ticker-run span.mono,
+[data-theme='terminal'] .pillar-facts dd.mono,
+[data-theme='terminal'] .pillar-facts dd .mono {
+	font-family: var(--font-mono);
 }
 
 /* The crest stays level under the pointer. */
 [data-theme='terminal'] .brand:hover .crest {
 	rotate: none;
-}
-
-/* The bars move in three hard steps. */
-[data-theme='terminal'] .bars i {
-	border-radius: 0;
-	animation-timing-function: steps(3, jump-none);
 }
 
 /* ── Degradation ────────────────────────────────────────────────────────── */

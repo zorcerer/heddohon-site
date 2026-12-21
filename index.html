@@ -33,8 +33,17 @@
 				var saved = localStorage.getItem('hh-theme');
 				if (saved === 'terminal' || saved === 'light' || saved === 'liquid') {
 					document.documentElement.dataset.theme = saved === 'terminal' ? 'terminal' : saved === 'light' ? 'light' : 'dark';
-					// Terminal is set in the mono face; Liquid and Paper are in Manrope.
-					if (saved === 'terminal') document.getElementById('face-preload').href = 'assets/fonts/jetbrains-mono-latin-wght-normal.woff2';
+					// Terminal uses Geist for its interface; Liquid and Paper use Manrope.
+					if (saved === 'terminal') {
+						document.getElementById('face-preload').href = 'assets/fonts/geist-latin-wght-normal.woff2';
+						var mono = document.createElement('link');
+						mono.rel = 'preload';
+						mono.as = 'font';
+						mono.type = 'font/woff2';
+						mono.crossOrigin = '';
+						mono.href = 'assets/fonts/jetbrains-mono-latin-wght-normal.woff2';
+						document.head.appendChild(mono);
+					}
 				}
 			} catch {}
 			document.documentElement.classList.add('js');
@@ -91,8 +100,8 @@
 					<p class="lede">A self-hosted music player <span>for Navidrome, Subsonic and Jellyfin</span></p>
 					<p class="pitch">The browser talks to Heddohon, and Heddohon talks to your music server. The music server can stay on a private network, and its address and credentials never reach the browser.</p>
 					<p class="chips">
-						<span class="chip chip--hires">FLAC 24/192</span>
-						<span class="chip">amd64 · arm64</span>
+						<span class="chip chip--hires mono">FLAC 24/192</span>
+						<span class="chip mono">amd64 · arm64</span>
 						<span class="chip">MIT</span>
 					</p>
 					<p class="actions">
@@ -123,7 +132,7 @@
 			<!-- Each name is on the page below. `site.js` doubles the run for the loop. -->
 			<div class="ticker" aria-hidden="true">
 				<div class="ticker-run">
-					<span>Navidrome</span><span>Subsonic</span><span>Jellyfin</span><span>FLAC 24/192</span><span>Opus</span><span>AAC</span><span>MP3</span><span>Chromecast</span><span>AirPlay</span><span>LRCLIB</span><span>AutoEq</span><span>linux/amd64</span><span>linux/arm64</span><span>Linux</span><span>Windows</span><span>Android</span><span>MIT</span>
+					<span>Navidrome</span><span>Subsonic</span><span>Jellyfin</span><span class="mono">FLAC 24/192</span><span>Opus</span><span>AAC</span><span>MP3</span><span>Chromecast</span><span>AirPlay</span><span>LRCLIB</span><span>AutoEq</span><span class="mono">linux/amd64</span><span class="mono">linux/arm64</span><span>Linux</span><span>Windows</span><span>Android</span><span>MIT</span>
 				</div>
 			</div>
 
@@ -146,9 +155,9 @@
 							without an account. The host chooses listen-only or adding tracks, and can remove people.
 						</p>
 						<dl class="pillar-facts">
-							<div><dt>Listeners</dt><dd>up to 50</dd></div>
-							<div><dt>Reactions</dt><dd>5 emoji, 1 a second</dd></div>
-							<div><dt>Ends</dt><dd>when the host ends it, or after 12 h</dd></div>
+							<div><dt>Listeners</dt><dd class="mono">up to 50</dd></div>
+							<div><dt>Reactions</dt><dd class="mono">5 emoji, 1 a second</dd></div>
+							<div><dt>Ends</dt><dd>when the host ends it, or after <span class="mono">12 h</span></dd></div>
 						</dl>
 					</article>
 					<article class="pillar pane" data-reveal="rise" data-live>
@@ -163,8 +172,8 @@
 							Withdraw the link and streams already playing through it stop.
 						</p>
 						<dl class="pillar-facts">
-							<div><dt>Lasts</dt><dd>1, 7 or 30 days</dd></div>
-							<div><dt>Token</dt><dd>256 random bits</dd></div>
+							<div><dt>Lasts</dt><dd class="mono">1, 7 or 30 days</dd></div>
+							<div><dt>Token</dt><dd class="mono">256 random bits</dd></div>
 							<div><dt>Stored as</dt><dd>an HMAC digest</dd></div>
 						</dl>
 					</article>
@@ -184,8 +193,8 @@
 						</p>
 						<dl class="pillar-facts">
 							<div><dt>Model</dt><dd>Open-Unmix, MIT</dd></div>
-							<div><dt>Runs on</dt><dd>your server, one CPU core</dd></div>
-							<div><dt>A 4-minute song</dt><dd>ready in about 15 s</dd></div>
+							<div><dt>Runs on</dt><dd>your server, <span class="mono">one CPU core</span></dd></div>
+							<div><dt>A 4-minute song</dt><dd>ready in about <span class="mono">15 s</span></dd></div>
 							<div><dt>Sent elsewhere</dt><dd>nothing</dd></div>
 						</dl>
 					</article>
@@ -207,8 +216,8 @@
 							<a href="https://github.com/zorcerer/heddohon/blob/release/SECURITY.md">SECURITY.md</a>.
 						</p>
 						<dl class="pillar-facts">
-							<div><dt>Credentials</dt><dd>AES-256-GCM, scrypt keys</dd></div>
-							<div><dt>Sign-in</dt><dd>10 attempts a user in 15 min</dd></div>
+							<div><dt>Credentials</dt><dd class="mono">AES-256-GCM, scrypt keys</dd></div>
+							<div><dt>Sign-in</dt><dd class="mono">10 attempts a user in 15 min</dd></div>
 							<div><dt>Second factor</dt><dd>authenticator app, passkeys</dd></div>
 							<div><dt>Single sign-on</dt><dd>OpenID Connect, PKCE</dd></div>
 							<div><dt>Writes</dt><dd>origin checked on every one</dd></div>
