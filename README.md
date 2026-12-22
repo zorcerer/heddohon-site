@@ -59,7 +59,7 @@ scans the library, and captures five desktop pages at 1440x960 and two phone
 pages at 393x852 with Playwright. Each is taken three times: `name.jpg` in Terminal,
 `name-liquid.jpg` in Liquid and `name-paper.jpg` in Paper, the same page a
 second later with the theme changed. The mock total advances between those
-captures, so the page calls it about 530 plays rather than an exact total.
+captures, so the page calls it about 520 plays rather than an exact total.
 The site shows the one that matches its own theme. The plays behind `listening.jpg` are mock:
 `capture.mjs` writes about 2,700 of them, spread over 150 days, into
 Heddohon's database. The servers, their data and the network are
